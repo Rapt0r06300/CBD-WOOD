@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=19"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim */
+const IMGV = "?v=20"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -142,6 +142,8 @@ const BOUTIQUE = [
        Le produit, lui, RESTE : le trim est un melange de fleurs, pas un
        ingerable. Seule la phrase qui invite a l'ingerer est partie. */
     body:"Trim CBD — Collection CBD | Greenhouse" },
+  { slug:"cherry-pie", nom:"Cherry Pie", kind:"simple", cat:"promos", opts:[["10 g",30],["20 g",50]], img:"cherry-pie.webp", /* 27/11/2026 : sa fiche (Cherry Pie · Collection CBD | Greenhouse) + son visuel « vrai pochon WOOD » (vraie photo d'Ana). Tarifs = fiche, « Tarifs promotionnels » : 10 g 30 € · 20 g 50 € — d'où une fiche « simple » à deux tailles dans Les offres, comme le Trim (pas de prix au gramme sur la fiche). */ c:["#f2b8c0","#7a1f2e"], desc:"Fruitée & gourmande 🍒 · naturelle 🌱 · tarif promo 🏷️",
+    body:"Cherry Pie — Collection CBD | Greenhouse" },
   /* LA FLEUR MYSTERE — une des cinq offres d'Ana (message du 12/11, photo
      9ec6b8c6), arrivee ici le 14/11 depuis FLEURS, ou elle n'avait rien a
      faire. Elle differe des autres promos sur un seul point : elle se vend
@@ -585,7 +587,7 @@ const NOIMG=new Set(["velvet-kush","bloody-mary","cosmic-cbg","rainbow","orange-
    ⚠️ Sortir de NOIMG est la condition écrite de retour du mot « sous
    cloche » (13 endroits, plus bas). Un pochon N'EST PAS une cloche : la
    condition n'est PAS remplie, rien n'a été remis. C'est à Florent. */
-const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
+const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim","cherry-pie"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
 const visu=s=>VISUELS.has(s)?" visuel":"";
 function soonHTML(){return '<div class="img-soon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h3l2-2h8l2 2h3v12H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Image bientôt disponible</span></div>';}
 function carteArt(f){
@@ -994,6 +996,7 @@ const DESC={
      déconseillé aux débutants » : sa ligne, gardée telle quelle. « Prix : 12 €/g » = carte imprimée. */
   "uranus":"URANUS 🪐🔥🌿\nCollection Boostée | Fleur enrobée de pollen\nDirection Uranus ! 🚀 Un nom cosmique pour un produit qui sort des sentiers battus.\nL’Uranus est une création atypique associant une fleur cultivée en Indoor à un enrobage de pollen enrichi (notre Golden High) 🌼 Un produit transformé à mi-chemin entre la fleur et la résine, qui se distingue par sa texture et son identité aromatique.\nCette petite « croquette » dévoile une double signature : les notes végétales caractéristiques de la fleur et les nuances profondes du hash.\nUne référence à part entière dans la collection boostée WOOD, destinée à un public averti.\nCaractéristiques :\nNom : Uranus\nCulture de la fleur : Indoor\nGamme : Boostée\nType : fleur enrobée de pollen enrichi\nEnrobage : Golden High\nProfil aromatique : végétal et résineux\nParticularité : association de la fleur et du pollen\nPublic : averti, déconseillé aux débutants\nPrix : 12 €/g\nWOOD — See differently. Le CBD autrement.",
   "trim":"TRIM CBD 🌿🌱💰\nCollection CBD | Greenhouse\nChez WOOD, même notre Trim est merveilleuse ! ✨\nIssue de fleurs de CBD cultivées en Greenhouse et fraîchement broyées, notre Trim dévoile un profil aromatique végétal, frais et authentique. 🌿\nUn format économique pensé pour les petits budgets, sans renoncer à l’identité aromatique de nos fleurs. À chacun son usage. 💰\nCaractéristiques :\nNom : Trim CBD\nCulture : Greenhouse\nGamme : Naturelle\nType : fleurs de CBD fraîchement broyées\nProfil aromatique : végétal et naturel\nParticularité : format économique\nTarifs dégressifs :\n10 g : 15 € — soit 1,50 €/g\n50 g : 62,50 € — soit 1,25 €/g\n100 g : 100 € — soit 1 €/g\nWOOD — Si c’est WOOD, c’est GOOD.",  /* 27/11 : sa fiche, mot pour mot, sauf une phrase : « À chacun son usage, boule à thé ou feuille à rouler. » devient « À chacun son usage. » — choix de Florent le 27/11 (boule à thé = infusion, interdite depuis le 15/05/2026 ; feuille à rouler contredit « Ne pas Fumer » du pochon). */
+  "cherry-pie":"CHERRY PIE 🍒🥧🌱\nCollection CBD | Greenhouse\nIl y a des parfums qui traversent les années et réveillent instantanément de doux souvenirs… La Cherry Pie en fait partie. 😊\nCultivée en Greenhouse, cette fleur dévoile un profil aromatique fruité et gourmand, évoquant les délicieuses tartes aux fruits d’autrefois. 🥧\nUne signature olfactive empreinte de douceur et de nostalgie, qui rappelle les saveurs réconfortantes de notre enfance. 🍒\nCaractéristiques :\nNom : Cherry Pie\nCulture : Greenhouse\nGamme : Naturelle\nType : fleur de CBD naturel\nArômes : fruités, doux et gourmands\nParticularité : profil aromatique authentique\nTarifs promotionnels :\n10 g : 30 € — soit 3 €/g\n20 g : 50 € — soit 2,50 €/g\nWOOD — Si c’est WOOD, c’est GOOD.",  /* 27/11 : sa fiche, mot pour mot (+ emojis). */
   "golden-high":"Variété : Golden HIGH (BOOSTÉ/STRONG)\nLe POLLEN STRONG référence ! BOOSTÉE, un vrai voyage aromatique.\nGoût : épices exotiques, trésors des contrées lointaines. Pollen mousseux. Pas besoin de le chauffer avant de l'effriter : BEST TEXTURE EVER !\n⚠️ Résine boostée, à consommer avec modération.",
   "jelly-high":"🍫 Le Caramelo qui manque à ta vie.\nHASH type Caramel de référence ! BOOSTÉE. Goût : épices exotiques.\nPas besoin de le chauffer avant de l'effriter : BEST TEXTURE EVER !\n⚠️ Résine boostée, à consommer avec modération.",
   /* 26/11/2026 — CBN CREAM : sa fiche MOT POUR MOT (envoyée par Florent) + emojis : titre 🫒 (« belle olive », le
@@ -1037,7 +1040,7 @@ function descHTML(f){
     const L=DESC[f.slug].split("\n").filter(Boolean), KV=/^([^:]{2,24}?) : (.+)$/;
     let out="", i=0;
     while(i<L.length){
-      if(/^(Caractéristiques|Tarifs dégressifs) :$/.test(L[i])){
+      if(/^(Caractéristiques|Tarifs dégressifs|Tarifs promotionnels) :$/.test(L[i])){
         let k=i+1; const rows=[];
         while(k<L.length && KV.test(L[k])){ const m=L[k].match(KV); rows.push(`<tr><th scope="row">${m[1]}</th><td>${m[2]}</td></tr>`); k++; }
         if(rows.length>=2){ out+=`<p class="p-carac-t">${L[i]}</p><table class="p-carac">${rows.join("")}</table>`; i=k; continue; }
