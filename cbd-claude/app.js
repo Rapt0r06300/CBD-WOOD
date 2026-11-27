@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=18"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus */
+const IMGV = "?v=19"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -127,7 +127,7 @@ const BOUTIQUE = [
      13/11/2026 : tout le reste est retire sur demande de Florent —
      accessoires, merch, carte-cadeau, Pink Panther, et les bonbons
      qui sont de toute facon interdits a la vente depuis le 15/05/2026. */
-  { slug:"trim", nom:"Trim CBD · fait maison", kind:"simple", cat:"promos", opts:[["10 g",15],["25 g",30],["100 g",100]], /* img:"trim.webp" RETIRÉE le 25/11/2026 — Florent : « La trim on a pas la photo » · « Enlève la » (image générique, pas la leur). Le fichier reste dans assets/products/ ; la fiche montre la cloche, comme les autres produits sans photo. */ c:["#cfe0a0","#5a6a2e"], desc:"Mélange maison 🌿", /* ⚠️ 14/11/2026, AUDIT — « Parfait pour vos INFUSIONS ou à consommer
+  { slug:"trim", nom:"Trim CBD", kind:"simple", cat:"promos", opts:[["10 g",15],["50 g",62.5],["100 g",100]], img:"trim.webp", /* 27/11/2026 : sa fiche (Trim CBD · Collection CBD | Greenhouse) + son visuel « vrai pochon WOOD » (vraie photo d'Ana : la pelle de trim). Tarifs = fiche : 10 g 15 € · 50 g 62,50 € · 100 g 100 € (l'ancien 25 g 30 € n'y figure plus). Historique : img retirée le 25/11 (image générique, pas la leur) — le fichier trim.webp est maintenant LEUR visuel. */ c:["#cfe0a0","#5a6a2e"], desc:"Végétal & frais 🌿 · naturelle 🌱 · format économique 💰", /* ⚠️ 14/11/2026, AUDIT — « Parfait pour vos INFUSIONS ou à consommer
        seul ! » a ete retire de cette phrase.
        C'etait le texte Shopify d'origine, donc les mots de la boutique, et
        on ne touche pas aux mots d'Ana sans raison. Il y en avait une :
@@ -141,7 +141,7 @@ const BOUTIQUE = [
        13-14/10/2026 : 24 references non conformes, destruction ordonnee).
        Le produit, lui, RESTE : le trim est un melange de fleurs, pas un
        ingerable. Seule la phrase qui invite a l'ingerer est partie. */
-    body:"Trim CBD maison — un savant mélange de nos différentes fleurs de CBD #WITHLOVE. Vendu par 10 g." },
+    body:"Trim CBD — Collection CBD | Greenhouse" },
   /* LA FLEUR MYSTERE — une des cinq offres d'Ana (message du 12/11, photo
      9ec6b8c6), arrivee ici le 14/11 depuis FLEURS, ou elle n'avait rien a
      faire. Elle differe des autres promos sur un seul point : elle se vend
@@ -233,7 +233,7 @@ function simpleCardHTML(f,i){
      la cloche dessinée, qui suggérerait une fleur précise. */
   const media=f.promo
     ? `<span class="card-promo pm-${f.slug.replace('promo-','')}"><span class="cp-q">${f.gros}<i>${f.unite||''}</i></span></span>`
-    : (f.img?`<img class="cloche" src="assets/products/${f.img}${IMGV}" alt="${f.nom}" loading="lazy" onerror="this.outerHTML='<div class=&quot;cloche&quot;>'+window.__cloche('${f.slug}')+'</div>'">`:`<div class="cloche">${clocheSVG(f.c||['#cbf096','#2f9e6b'],f.slug)}</div>`);
+    : (f.img?`<img class="cloche${visu(f.slug)}" src="assets/products/${f.img}${IMGV}" alt="${f.nom}" loading="lazy" onerror="this.outerHTML='<div class=&quot;cloche&quot;>'+window.__cloche('${f.slug}')+'</div>'">`:`<div class="cloche">${clocheSVG(f.c||['#cbf096','#2f9e6b'],f.slug)}</div>`);
   return `<article class="card reveal ${d}">
     <a class="card-media" href="produit.html?f=${f.slug}" aria-label="${f.nom}">
       <div class="halo" style="background:radial-gradient(circle,${(f.c||['#cbf096'])[0]}66,transparent 70%)"></div><div class="shine"></div>
@@ -379,8 +379,8 @@ function renderPromoProduct(f){
 function renderSimpleProduct(f){
   if(f.promo){renderPromoProduct(f);return;}
   const root=document.getElementById("product");
-  const media=f.img?`<img src="assets/products/${f.img}${IMGV}" alt="${f.nom}" onerror="this.outerHTML='<div class=&quot;cloche big&quot;>'+window.__cloche('${f.slug}')+'</div>'">`:`<div class="cloche big">${clocheSVG(f.c||['#cbf096','#2f9e6b'],f.slug)}</div>`;
-  const body=(f.body||f.desc||"").split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("");
+  const media=f.img?`<img class="${visu(f.slug).trim()}" src="assets/products/${f.img}${IMGV}" alt="${f.nom}" onerror="this.outerHTML='<div class=&quot;cloche big&quot;>'+window.__cloche('${f.slug}')+'</div>'">`:`<div class="cloche big">${clocheSVG(f.c||['#cbf096','#2f9e6b'],f.slug)}</div>`;
+  const body=DESC[f.slug]?descHTML(f):(f.body||f.desc||"").split("\n").filter(Boolean).map(p=>`<p>${p}</p>`).join("");
   /* Vérificateur de solde (carte cadeau) — interroge la base, utilisable en boutique */
   const checker=f.slug==="carte-cadeau"?`
         <div class="gift-check">
@@ -585,7 +585,7 @@ const NOIMG=new Set(["velvet-kush","bloody-mary","cosmic-cbg","rainbow","orange-
    ⚠️ Sortir de NOIMG est la condition écrite de retour du mot « sous
    cloche » (13 endroits, plus bas). Un pochon N'EST PAS une cloche : la
    condition n'est PAS remplie, rien n'a été remis. C'est à Florent. */
-const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
+const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
 const visu=s=>VISUELS.has(s)?" visuel":"";
 function soonHTML(){return '<div class="img-soon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h3l2-2h8l2 2h3v12H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Image bientôt disponible</span></div>';}
 function carteArt(f){
@@ -993,6 +993,7 @@ const DESC={
      Variété) · 🔥 boostée · 🌿 végétal ; dans le texte 🚀 (« Direction Uranus ! ») et 🌼 (pollen). « Public : averti,
      déconseillé aux débutants » : sa ligne, gardée telle quelle. « Prix : 12 €/g » = carte imprimée. */
   "uranus":"URANUS 🪐🔥🌿\nCollection Boostée | Fleur enrobée de pollen\nDirection Uranus ! 🚀 Un nom cosmique pour un produit qui sort des sentiers battus.\nL’Uranus est une création atypique associant une fleur cultivée en Indoor à un enrobage de pollen enrichi (notre Golden High) 🌼 Un produit transformé à mi-chemin entre la fleur et la résine, qui se distingue par sa texture et son identité aromatique.\nCette petite « croquette » dévoile une double signature : les notes végétales caractéristiques de la fleur et les nuances profondes du hash.\nUne référence à part entière dans la collection boostée WOOD, destinée à un public averti.\nCaractéristiques :\nNom : Uranus\nCulture de la fleur : Indoor\nGamme : Boostée\nType : fleur enrobée de pollen enrichi\nEnrobage : Golden High\nProfil aromatique : végétal et résineux\nParticularité : association de la fleur et du pollen\nPublic : averti, déconseillé aux débutants\nPrix : 12 €/g\nWOOD — See differently. Le CBD autrement.",
+  "trim":"TRIM CBD 🌿🌱💰\nCollection CBD | Greenhouse\nChez WOOD, même notre Trim est merveilleuse ! ✨\nIssue de fleurs de CBD cultivées en Greenhouse et fraîchement broyées, notre Trim dévoile un profil aromatique végétal, frais et authentique. 🌿\nUn format économique pensé pour les petits budgets, sans renoncer à l’identité aromatique de nos fleurs. 💰\nCaractéristiques :\nNom : Trim CBD\nCulture : Greenhouse\nGamme : Naturelle\nType : fleurs de CBD fraîchement broyées\nProfil aromatique : végétal et naturel\nParticularité : format économique\nTarifs dégressifs :\n10 g : 15 € — soit 1,50 €/g\n50 g : 62,50 € — soit 1,25 €/g\n100 g : 100 € — soit 1 €/g\nWOOD — Si c’est WOOD, c’est GOOD.",  /* 27/11 : sa fiche, mot pour mot. EN ATTENTE de Florent : « À chacun son usage, boule à thé ou feuille à rouler. » (boule à thé = infusion, cf. Novel Food 15/05/2026 ; feuille à rouler vs « Ne pas Fumer » du pochon) — pas mise en ligne sans son accord. */
   "golden-high":"Variété : Golden HIGH (BOOSTÉ/STRONG)\nLe POLLEN STRONG référence ! BOOSTÉE, un vrai voyage aromatique.\nGoût : épices exotiques, trésors des contrées lointaines. Pollen mousseux. Pas besoin de le chauffer avant de l'effriter : BEST TEXTURE EVER !\n⚠️ Résine boostée, à consommer avec modération.",
   "jelly-high":"🍫 Le Caramelo qui manque à ta vie.\nHASH type Caramel de référence ! BOOSTÉE. Goût : épices exotiques.\nPas besoin de le chauffer avant de l'effriter : BEST TEXTURE EVER !\n⚠️ Résine boostée, à consommer avec modération.",
   /* 26/11/2026 — CBN CREAM : sa fiche MOT POUR MOT (envoyée par Florent) + emojis : titre 🫒 (« belle olive », le
@@ -1036,7 +1037,7 @@ function descHTML(f){
     const L=DESC[f.slug].split("\n").filter(Boolean), KV=/^([^:]{2,24}?) : (.+)$/;
     let out="", i=0;
     while(i<L.length){
-      if(/^Caractéristiques :$/.test(L[i])){
+      if(/^(Caractéristiques|Tarifs dégressifs) :$/.test(L[i])){
         let k=i+1; const rows=[];
         while(k<L.length && KV.test(L[k])){ const m=L[k].match(KV); rows.push(`<tr><th scope="row">${m[1]}</th><td>${m[2]}</td></tr>`); k++; }
         if(rows.length>=2){ out+=`<p class="p-carac-t">${L[i]}</p><table class="p-carac">${rows.join("")}</table>`; i=k; continue; }
@@ -1093,7 +1094,7 @@ const PROMOS=[
 
   {key:"trim",lien:"produit.html?f=trim",badge:"Petit prix",gros:"Trim",unite:"",
    name:"Le Trim",tag:"Petit prix",desc:"Gros volume, petit budget",
-   c:["#cfe39a","#7a8a2e"],price:"dès 15 €",sub:"10 g 15 € · 25 g 30 € · 100 g 100 €"},
+   c:["#cfe39a","#7a8a2e"],price:"dès 15 €",sub:"10 g 15 € · 50 g 62,50 € · 100 g 100 €"},
 ];
 
 /* ---- Le visuel d'une offre -----------------------------------------------
