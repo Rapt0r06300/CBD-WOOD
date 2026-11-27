@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=20"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie */
+const IMGV = "?v=21"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -55,7 +55,7 @@ const FLEURS = [
      rupture de palier. Si Ana confirme un jour 90 €, trois endroits a
      changer : ici, la migration SQL, et l'exception de la suite. */
   { slug:"purple", nom:"Purple", tier:"boostes", desc:"Boisée & poivrée 🌶️ · modérée ☯️ · pourpre 💜", c:["#b89adf","#4a2e6b"], p:[11,30,50,100], g25:180 , emo:"💜", int:"MÉDIUM"},  /* 26/11 : sa fiche (n° 05) ; 3 emojis : saveur 🌶️ · intensité modérée ☯️ · couleur 💜 (pas Premium) */
-  { slug:"bloody-mary", nom:"Bloody Mary", tier:"classique", desc:"CBD élite premium 🍸", c:["#e8a39a","#7a2a2a"], p:[10,28,45,80], g25:160 , emo:"🍸"},
+  { slug:"bloody-mary", nom:"Bloody Mary", tier:"classique", desc:"Agrumes & boisée 🍊 · naturelle 🌱 · élite premium 💎", c:["#e8a39a","#7a2a2a"], p:[10,28,45,80], g25:160 , emo:"🍊"},  /* 27/11 : sa fiche (Orange Blood Diesel · Indoor Élite · Premium) ; prix 10 €/g = fiche, inchangé ; 3 emojis : saveur 🍊 · naturelle 🌱 · élite premium 💎 */
   /* 14/11 — « CBD + CBG · » retiré (même consigne). Ana, verbatim : « j'ai
      même une fleur Cbd plus CBG donc la cosmique qui peut correspondre à
      quelqu'un qui veut quelque chose d'intense, mais Light ». On garde la
@@ -563,7 +563,7 @@ function resineSVG(c,id){const g=`r${id}`,v=`w${id}`;return `<svg class="cloche-
 /* 13/11 : AUCUNE photo produit affichee. Ana : « les photos ca va pas » ;
    Florent : « on sait meme pas si c'est les bonnes ». Les fichiers sont
    conserves — pour en reafficher une, il suffit de retirer son slug d'ici. */
-const NOIMG=new Set(["velvet-kush","bloody-mary","cosmic-cbg","rainbow","orange-bud","plutonium","fanta-hazy","katmandou","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
+const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","orange-bud","plutonium","fanta-hazy","katmandou","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
 /* 25/11/2026 — LES 3 OFFRES N'ONT PAS DE PHOTO (leurs sérigraphies ont été
    retirées le 13/11, commit 8a19fd1), mais elles n'étaient pas dans NOIMG :
    le tiroir, le pochon, la recherche et les coups de cœur demandaient
@@ -587,7 +587,7 @@ const NOIMG=new Set(["velvet-kush","bloody-mary","cosmic-cbg","rainbow","orange-
    ⚠️ Sortir de NOIMG est la condition écrite de retour du mot « sous
    cloche » (13 endroits, plus bas). Un pochon N'EST PAS une cloche : la
    condition n'est PAS remplie, rien n'a été remis. C'est à Florent. */
-const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim","cherry-pie"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
+const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim","cherry-pie","bloody-mary"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
 const visu=s=>VISUELS.has(s)?" visuel":"";
 function soonHTML(){return '<div class="img-soon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h3l2-2h8l2 2h3v12H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Image bientôt disponible</span></div>';}
 function carteArt(f){
@@ -852,6 +852,7 @@ const MOLEC={
      « Arômes : sucrés et fruités », « Gamme : Premium », « Culture : Indoor Élite ».
      PAS d'intensité : ni sa fiche ni la carte d'Ana n'en donnent. AUCUNE molécule. */
   "charlotte":{ar:"Sucré · fruité",premium:"Premium · Indoor Élite"},
+  "bloody-mary":{ar:"Agrumes · boisé · acidulé",premium:"Premium · Indoor Élite"},  /* 27/11 : sa fiche */
   "nimbus-3000":{mol:"CBD +",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Goût du vrai · boisé · terreux",premium:"Premium · Indoor"},  /* 26/11 : sa fiche « Arômes : boisés et terreux », « Collection Premium | Indoor ». « Goût du vrai » GARDÉ : c'est la famille de goût où Ana la classe (filtre de la page Fleurs, conseiller) */
   /* arôme conservé (c'est un goût, pas une puissance), intensité retirée */
   "fanta-hazy":{mol:"CBD",cls:"",ar:"Agrumes"},
@@ -1029,6 +1030,7 @@ const DESC={
      (pistils cuivrés). Relue : ni « cannabis », ni effet. « Prix : 11 €/g » doit suivre p[0] si le prix change. */
   "purple":"PURPLE 🌶️☯️💜\nCollection Boostée | Glasshouse\nUn nom emblématique, une couleur reconnaissable entre mille, un parfum qui ravive les souvenirs… La Purple rend hommage aux variétés intemporelles qui ont marqué toute une génération de connaisseurs 🕰️\nIssue de la génétique Purple OG et cultivée en Glasshouse, elle dévoile de profondes nuances pourpres, presque violacées, contrastées par une multitude de pistils cuivrés 🍂\nSon profil terpénique caractéristique associe des notes boisées et poivrées, lui conférant une identité aromatique authentique, légèrement épicée et pleine de caractère.\nLa Purple occupe une place à part dans la collection boostée WOOD, avec un positionnement plus modéré que les autres références de la gamme.\nCaractéristiques :\nGénétique : Purple OG\nCulture : Glasshouse\nGamme : Boostée\nType : fleur boostée\nArômes : boisés, poivrés et épicés\nAspect : nuances pourpres et généreux pistils cuivrés\nParticularité : profil terpénique typique des Purple\nPrix : 11 €/g\nWOOD — See differently. Le CBD autrement.",
   "charlotte":"CHARLOTTE 🍓\nCollection Premium | Indoor Élite\nIssue de la génétique Strawberry Payton, la Charlotte incarne toute la finesse d’une fleur de CBD cultivée en Indoor gamme Élite. Ses têtes particulièrement compactes et généreuses dévoilent de belles nuances de vert, sublimées par des pistils cuivrés et un épais manteau de trichomes à l’aspect givré ❄️\nSon parfum enivrant révèle un profil aromatique gourmand, où les notes sucrées se mêlent harmonieusement aux nuances fruitées. Une véritable signature olfactive, à la fois douce, raffinée et expressive ✨\nCaractéristiques :\nGénétique : Strawberry Payton\nCulture : Indoor Élite\nGamme : Premium\nType : fleur de CBD\nArômes : sucrés et fruités\nAspect : dense, compact et cristallisé\nPrix : 10 €/g\nWOOD — See differently. Le CBD autrement.",
+  "bloody-mary":"BLOODY MARY 🍊💜💎\nCollection CBD | Indoor Élite Premium\nUn nom aussi singulier que son apparence… La Bloody Mary est une véritable curiosité botanique au sein de la collection Élite Premium de WOOD. 💎\nIssue de la génétique Orange Blood Diesel et cultivée en Indoor, cette fleur de CBD naturel dévoile une palette de couleurs remarquable. Ses nuances de vert intense se mêlent à de profonds reflets pourpres et bordeaux, sublimés par de magnifiques pistils orangés. 💜\nVéritable élixir aromatique, la Bloody Mary se distingue par la complexité de son parfum. Ses notes d’agrumes, fraîches et acidulées, rencontrent une dominante boisée, profonde et authentique. 🍊\nUne fleur aussi remarquable visuellement que par sa richesse aromatique, à l’identité résolument atypique.\nCaractéristiques :\nGénétique : Orange Blood Diesel\nCulture : Indoor Élite\nGamme : Premium\nType : fleur de CBD naturel\nArômes : agrumes, boisés et acidulés\nAspect : nuances vert intense, pourpres et bordeaux\nParticularité : profil aromatique riche et complexe\nPrix : 10 €/g\nWOOD — See differently. Le CBD autrement.",  /* 27/11 : sa fiche, mot pour mot (+ emojis). */
   "fleur-mystere":"Goût : un goût surprenant, une odeur particulière — « la fleur magique ».\nLa variété n'est pas annoncée : c'est tout le principe.",
 };
 function descHTML(f){
