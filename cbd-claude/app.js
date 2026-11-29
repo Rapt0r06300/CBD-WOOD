@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=22"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary ; v22 le 29/11 : katmandou */
+const IMGV = "?v=22"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary ; v22 le 29/11 : katmandou ; (le 27/11 une autre session a aussi poussé v18 pour cbn-cream re-rendue : v22 couvre tout) */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -85,7 +85,7 @@ const FLEURS = [
   { slug:"katmandou", nom:"Katmandou", tier:"classique", type:"resine", desc:"Authentique & savoureux 🌿 · sans boost 🍃 · référence WOOD 🏅", c:["#c4a98a","#5a4432"], p:[8,22,35,60], g25:120 },  /* 29/11 : sa fiche (pollen pressé · Malabar Soap · Collection Naturelle) ; prix 8 €/g = fiche, inchangé ; 3 emojis : saveur authentique 🌿 · sans boost 🍃 · référence WOOD depuis 6 ans 🏅 (pas Premium) */
   /* 14/11 — « CBN · » retiré : c'était la molécule répétée juste sous le nom
      du produit, qui la porte déjà. La texture reste : c'est un goût. */
-  { slug:"cbn-cream", nom:"CBN Cream", tier:"classique", type:"resine", desc:"Épicée & authentique 🌶️ · naturelle 🌿 · old school 📼", c:["#e3d4b4","#6b5a3a"], p:[9,25,40,70], g25:140 },  /* 26/11 : sa fiche (résine n° 01) ; 3 emojis : saveur 🌶️ · gamme naturelle 🌿 · old school 📼 (pas Premium) */
+  { slug:"cbn-cream", nom:"CBN Cream", tier:"classique", type:"resine", desc:"Épicée & authentique 🌶️ · classique 🌿 · old school 📼", c:["#e3d4b4","#6b5a3a"], p:[9,25,40,70], g25:140 },  /* 26/11 : sa fiche (résine n° 01) ; 3 emojis : saveur 🌶️ · gamme naturelle 🌿 · old school 📼 (pas Premium) */
   { slug:"super-dry", nom:"Super Dry", tier:"classique", type:"resine", desc:"🟤", c:["#d4c4a9","#5a4a32"], p:[10,28,45,80], g25:160 },
   { slug:"golden-high", nom:"Golden High", tier:"boostes", type:"resine", desc:"Forte 🟡", c:["#e8c97a","#8a6b1d"], p:[11,30,50,90], g25:180 , int:"STRONG"},
   { slug:"jelly-high", nom:"Jelly High", tier:"boostes", type:"resine", desc:"Forte 🟠", c:["#e8b47a","#8a4a1d"], p:[11,30,50,90], g25:180 , int:"STRONG"},
@@ -847,7 +847,7 @@ const MOLEC={
   "ivory":{mol:"CBD + CBE",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Goût du vrai · Kush · authentique",premium:"Boostée · Culture hybride"},  /* 26/11 : sa fiche ; « Goût du vrai » = sa famille chez Ana (filtre) */
   "venom":{cls:"mol-boost",lvl:4,ia:"Hyper fort",ar:"Boisé · terreux · agrumes"},  /* 26/11 : sa fiche ; AUCUNE molécule */
   "transylvania-kush":{ar:"Sucré · gourmand",premium:"Premium Boostée · Indoor · Édition limitée"},  /* 26/11 : sa fiche ; ni molécule ni intensité inventée */
-  "purple":{ar:"Épicé · boisé · poivré",premium:"Boostée · Glasshouse"},  /* 26/11 : sa fiche ; « Épicé » = sa famille de goût dans les notes d'Ana (filtre, conseiller) ; ni molécule ni chiffre */
+  "purple":{cls:"mol-boost",lvl:2,ia:"Médium",ar:"Épicé · boisé · poivré",premium:"Boostée · Glasshouse"},  /* 27/11 : intensité « comme la Venom » (Florent) : MÉDIUM sur la carte d'Ana = 2 */  /* 26/11 : sa fiche ; « Épicé » = sa famille de goût dans les notes d'Ana (filtre, conseiller) ; ni molécule ni chiffre */
   /* 26/11 : la carte Charlotte était presque vide (capture de Florent). SA fiche :
      « Arômes : sucrés et fruités », « Gamme : Premium », « Culture : Indoor Élite ».
      PAS d'intensité : ni sa fiche ni la carte d'Ana n'en donnent. AUCUNE molécule. */
@@ -859,12 +859,12 @@ const MOLEC={
   "fleur-mystere":{mol:"CBD",cls:"",ar:"Surprise"},
   "stoned":{mol:"CBD +",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Intense · prononcé · authentique",premium:"Boostée · Triple filtration · Best-seller WOOD"},  /* 26/11 : sa fiche */
   "uranus":{ar:"Végétal · résineux",premium:"Boostée · Fleur enrobée de pollen"},  /* 27/11 : sa fiche */
-  "ketama":{ar:"Intense · prononcé · traditionnel",premium:"Boostée · Signature WOOD"},
-  "katmandou":{ar:"Authentique · savoureux",premium:"Pollen pressé · Sans boost · Référence WOOD depuis 6 ans"},  /* 29/11 : sa fiche ; aucune molécule (CBD, sans boost) */  /* 26/11 : sa fiche ; aucune molécule */
-  "snow":{ar:"Fraise · banane · tropical",premium:"Boostée · Extraction à froid"},  /* 26/11 : sa fiche */
+  "ketama":{cls:"mol-boost",lvl:4,ia:"Hyper fort",ar:"Intense · prononcé · traditionnel",premium:"Boostée · Signature WOOD"},  /* 27/11 : HYPER STRONG = 4, comme la Venom (Florent) */  /* 26/11 : sa fiche ; aucune molécule */
+  "katmandou":{ar:"Authentique · savoureux",premium:"Pollen pressé · Sans boost · Référence WOOD depuis 6 ans"},  /* 29/11 : sa fiche ; aucune molécule (CBD, sans boost) */
+  "snow":{cls:"mol-boost",lvl:4,ia:"Hyper fort",ar:"Fraise · banane · tropical",premium:"Boostée · Extraction à froid"},  /* 27/11 : HYPER STRONG = 4, comme la Venom (Florent) */  /* 26/11 : sa fiche */
   "golden-high":{mol:"CBD + CBE",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Pollen · Exotic"},
   "jelly-high":{mol:"CBD + CBE",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Caramel"},
-  "cbn-cream":{mol:"CBN",cls:"mol-cbg",ar:"Épicé · intense · authentique",premium:"Naturelle · inspiration afghane"},  /* 26/11 : sa fiche */
+  "cbn-cream":{mol:"CBN",cls:"mol-cbg",ar:"Épicé · intense · authentique",premium:"Classique · inspiration afghane"},  /* 26/11 : sa fiche */
 };
 function idotsHTML(lvl){let s='<span class="idots" aria-label="Intensité">';for(let k=1;k<=4;k++){s+=`<i class="${k<=lvl?'on':''}"></i>`;}return s+'</span>';}
 /* ===== AUCUNE MOLÉCULE N'EST MARQUÉE SUR UNE FLEUR (14/11/2026) ==========
@@ -959,7 +959,7 @@ const DESC={
      🔥 boostée · 💎 premium (Florent : « elle est vraiment ultra premium ») ; dans le texte 🇳🇱 et 🌲.
      Son champ Variété porte 🌷 (Amsterdam). La ligne Gamme reste celle de sa fiche (« Boostée »).
      Ancien texte (Shopify) : `git show` de ce commit. « Prix : 15 €/g » doit suivre p[0]. */
-  "ivory":"IVORY 🌲🔥💎\nCollection Boostée | Culture hybride\nIssue de la mythique génétique Bubba Kush, l’Ivory est une fleur au caractère particulièrement affirmé. Son nom n’a pas été choisi au hasard… Celles et ceux qui auront la référence comprendront. 😏\nSon parfum intense et prononcé rappelle les senteurs emblématiques des coffee shops d’Amsterdam. Une signature olfactive authentique, brute et généreuse, qui évoque les souvenirs de voyages mémorables dans la capitale néerlandaise 🇳🇱\nCette fleur de culture hybride rejoint la collection boostée de WOOD, avec une identité aromatique caractéristique des grandes génétiques Kush 🌲\nCaractéristiques :\nGénétique : Bubba Kush\nCulture : hybride\nGamme : Boostée\nType : fleur boostée\nProfil aromatique : intense et authentique\nParticularité : parfum caractéristique des Kush traditionnelles\nPrix : 15 €/g\nWOOD — See differently. Le CBD autrement.",
+  "ivory":"IVORY 🌲🔥💎\nCollection Boostée | Culture hybride\nIssue de la mythique génétique Bubba Kush, l’Ivory est une fleur au caractère particulièrement affirmé. Son nom n’a pas été choisi au hasard… Celles et ceux qui auront la référence comprendront. 😏\nSon parfum intense et prononcé rappelle les senteurs emblématiques d’Amsterdam. Une signature olfactive authentique, brute et généreuse, qui évoque les souvenirs de voyages mémorables dans la capitale néerlandaise 🇳🇱\nCette fleur de culture hybride rejoint la collection boostée de WOOD, avec une identité aromatique caractéristique des grandes génétiques Kush 🌲\nCaractéristiques :\nGénétique : Bubba Kush\nCulture : hybride\nGamme : Boostée\nType : fleur boostée\nProfil aromatique : intense et authentique\nParticularité : parfum caractéristique des Kush traditionnelles\nPrix : 15 €/g\nWOOD — See differently. Le CBD autrement.",
   /* 26/11/2026 — PASTRAWEED : sa fiche MOT POUR MOT (envoyée par Florent, son 😏 compris) + emojis : titre 🌰
      saveur (le même que son champ Variété) · 🔥 boostée · 🎬 signature (pas Premium) ; dans le texte 🧡 (pistils
      orangés) et 🌍 (terreux, brut). Ancien texte (Shopify) : `git show` de ce commit.
@@ -1007,7 +1007,7 @@ const DESC={
      (collection naturelle). Ancien texte (« marocain », contraire à sa fiche « afghan ») : `git show` de ce commit.
      Sa photo est celle que Florent appelle « Beldia » (« La photo de la beldia c'est la cbn cream »).
      « Prix : 9 €/g » doit suivre p[0] si le prix change. */
-  "cbn-cream":"CBN CREAM — L’AUTHENTIQUE 🫒🌶️📼\nCollection Naturelle | CBD & CBN\nAvis aux nostalgiques… La fameuse résine du tonton, ça vous parle ? La CBN Cream rend hommage aux résines d’autrefois, avec une identité résolument Old School 🕰️\nAssociant le CBD et le CBN, cette résine naturelle de type afghan se présente sous la forme d’une belle olive, à la robe sombre et légèrement satinée. Son apparence rappelle celle des résines traditionnelles.\nSon profil aromatique généreusement épicé dévoile un parfum profond, savoureux et authentique, empreint de nostalgie.\nOld School dans l’âme, moderne dans sa composition : la CBN Cream fait le lien entre tradition et innovation au sein de la collection naturelle WOOD 🌿\nCaractéristiques :\nNom : CBN Cream\nGamme : Naturelle\nComposition : CBD & CBN\nType : résine d’inspiration afghane\nArômes : épicés, intenses et authentiques\nAspect : sombre et légèrement satiné\nParticularité : association de deux cannabinoïdes\nPrix : 9 €/g\nWOOD — See differently. Le CBD autrement.",
+  "cbn-cream":"CBN CREAM — L’AUTHENTIQUE 🫒🌶️📼\nCollection Classique | CBD & CBN\nAvis aux nostalgiques… La fameuse résine du tonton, ça vous parle ? La CBN Cream rend hommage aux résines d’autrefois, avec une identité résolument Old School 🕰️\nAssociant le CBD et le CBN, cette résine de type afghan se présente sous la forme d’une belle olive, à la robe sombre et légèrement satinée. Son apparence rappelle celle des résines traditionnelles.\nSon profil aromatique généreusement épicé dévoile un parfum profond, savoureux et authentique, empreint de nostalgie.\nOld School dans l’âme, moderne dans sa composition : la CBN Cream fait le lien entre tradition et innovation au sein de la collection classique WOOD 🌿\nCaractéristiques :\nNom : CBN Cream\nGamme : Classique\nComposition : CBD & CBN\nType : résine d’inspiration afghane\nArômes : épicés, intenses et authentiques\nAspect : sombre et légèrement satiné\nParticularité : association de deux cannabinoïdes\nPrix : 9 €/g\nWOOD — See differently. Le CBD autrement.",
   /* 14/11 : « 🪻 Delicioso » retiré de la note de goût — même raison que
      dans FLEURS : ça nommait une variété. Le reste est conservé tel quel,
      ce sont les mots de WOOD (REFERENTIEL-PRODUITS-WOOD.md:30), et ils ne
