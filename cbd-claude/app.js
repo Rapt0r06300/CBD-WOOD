@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=25"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary ; v22 le 29/11 : katmandou ; v23 le 29/11 : green-skunk ; v24 le 29/11 : small-bud ; v25 le 29/11 : small-bud fond marbre noir veiné d’or ; (le 27/11 une autre session a aussi poussé v18 pour cbn-cream re-rendue : v22 couvre tout) */
+const IMGV = "?v=26"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary ; v22 le 29/11 : katmandou ; v23 le 29/11 : green-skunk ; v24 le 29/11 : small-bud ; v25 le 29/11 : small-bud fond marbre noir veiné d’or ; v26 le 29/11 : small-bud fond tableau des arrivées ; (le 27/11 une autre session a aussi poussé v18 pour cbn-cream re-rendue : v22 couvre tout) */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -66,9 +66,7 @@ const FLEURS = [
   { slug:"green-skunk", nom:"Green Skunk", tier:"classique", desc:"Bubble Gum & gourmande 🍬 · naturelle 🌱 · depuis 2020 🏅", c:["#d4e8b8","#3e5a2a"], p:[9,25,40,70], g25:140 , emo:"🍬"},  /* 29/11 : NOUVELLE fiche (Green Skunk · Collection Naturelle | Indoor | Signature historique WOOD). Prix 1 g = 9 €/g (fiche). 3 g / 5 g / 10 g / 25 g = la grille 9 €/g de la carte d'Ana (celle de la CBN Cream : 25 · 40 · 70 · 140) — À FAIRE CONFIRMER par Florent, la fiche ne donne que le prix au gramme. 3 emojis : saveur Bubble Gum 🍬 · naturelle 🌱 · référence historique depuis 2020 🏅 (pas Premium) */
   { slug:"charlotte", nom:"Charlotte", tier:"classique", desc:"CBD élite premium 🍓", c:["#f0d9c4","#8a5a3a"], p:[10,28,45,80], g25:160 , emo:"🍓"},
   { slug:"rainbow", nom:"Rainbow", tier:"classique", desc:"🌈", c:["#f3d9a0","#5a8a6b"], p:[8,22,35,60], g25:120 , emo:"🌈"},
-  { slug:"small-bud", nom:"La Small Bud du moment", tier:"classique", desc:"Arômes du moment 🔄 · naturelle 🌱 · qualité-prix 💰", c:["#d9e0b0","#4a5a2a"], p:[7,20,30,50], g25:100 , emo:"✨"},  /* 29/11 : NOUVELLE fiche (La Small Bud du moment · Collection CBD | Indoor | Sélection évolutive). Prix 1 g = 7 €/g (fiche). 3 g / 5 g / 10 g / 25 g = la grille 7 €/g de la carte d'Ana (celle d'Orange Bud et Plutonium : 20 · 30 · 50 · 100) — À FAIRE CONFIRMER par Florent. Orange Bud et Plutonium restent en ligne tant que Florent n'a pas dit s'ils sont remplacés par cette fiche. 3 emojis : arômes qui changent selon l'arrivage 🔄 · naturelle 🌱 · rapport qualité-prix 💰 (pas Premium) */
-  { slug:"orange-bud", nom:"Orange Bud", tier:"classique", desc:"🍊", c:["#f3c79a","#b5651d"], p:[7,20,30,50], g25:100 , emo:"🍊"},
-  { slug:"plutonium", nom:"Plutonium", tier:"classique", desc:"🧪", c:["#b4d9c4","#2e6b4a"], p:[7,20,30,50], g25:100 , emo:"🧪"},
+  { slug:"small-bud", nom:"La Small Bud du moment", tier:"classique", desc:"Arômes du moment 🔄 · naturelle 🌱 · qualité-prix 💰", c:["#d9e0b0","#4a5a2a"], p:[7,20,30,50], g25:100 , emo:"✨"},  /* 29/11 : NOUVELLE fiche (La Small Bud du moment · Collection CBD | Indoor | Sélection évolutive). Prix 1 g = 7 €/g (fiche). 3 g / 5 g / 10 g / 25 g = la grille 7 €/g de la carte d'Ana (celle d'Orange Bud et Plutonium : 20 · 30 · 50 · 100) — À FAIRE CONFIRMER par Florent. Florent le 29/11 : c'est « l'arrivage du moment », n'importe quelle fleur de la boutique ; on ne fait plus de fiches Orange Bud ni Plutonium (retirées, leurs anciens liens mènent ici). 3 emojis : arômes qui changent selon l'arrivage 🔄 · naturelle 🌱 · rapport qualité-prix 💰 (pas Premium) */
   { slug:"fanta-hazy", nom:"Fanta Hazy", tier:"classique", desc:"Acidulée · sucrée 🥤", c:["#f3d49a","#c98a3a"], p:[6,16,25,40], g25:80 , emo:"🥤"},
 
   /* --- RESINES CBD (carte : 1G 3G 5G 10G 25G) ---
@@ -565,7 +563,7 @@ function resineSVG(c,id){const g=`r${id}`,v=`w${id}`;return `<svg class="cloche-
 /* 13/11 : AUCUNE photo produit affichee. Ana : « les photos ca va pas » ;
    Florent : « on sait meme pas si c'est les bonnes ». Les fichiers sont
    conserves — pour en reafficher une, il suffit de retirer son slug d'ici. */
-const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","orange-bud","plutonium","fanta-hazy","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
+const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","fanta-hazy","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
 /* 25/11/2026 — LES 3 OFFRES N'ONT PAS DE PHOTO (leurs sérigraphies ont été
    retirées le 13/11, commit 8a19fd1), mais elles n'étaient pas dans NOIMG :
    le tiroir, le pochon, la recherche et les coups de cœur demandaient
@@ -1676,7 +1674,8 @@ function seoFiche(f){ try{
 
 function renderProduct(){
   const root=document.getElementById("product"); if(!root)return;
-  const slug=new URLSearchParams(location.search).get("f")||"nimbus-3000";
+  const ALIAS={"orange-bud":"small-bud","plutonium":"small-bud"};  /* 29/11 : fiches retirées (Florent) -> la Small Bud du moment */
+  let slug=new URLSearchParams(location.search).get("f")||"nimbus-3000"; if(ALIAS[slug]) slug=ALIAS[slug];
   const f=byId(slug)||FLEURS[0], t=TIER[f.tier];
   seoFiche(f);
   if(f.kind==='simple'){renderSimpleProduct(f);return;}
@@ -2614,7 +2613,7 @@ const PROFILE={
   "nimbus-3000":{a:"terreux",i:"intense"}, "ivory":{a:"kush",i:"intense"}, "velvet-kush":{a:"terreux",i:"intense"},
   "pastraweed":{a:"kush",i:"intense"}, "euphoria":{a:"exotic",i:"intense"}, "purple":{a:"epice",i:"equilibre"},
   "bloody-mary":{a:"terreux",i:"equilibre"}, "cosmic-cbg":{a:"frais",i:"doux"}, "charlotte":{a:"sucre",i:"equilibre"},
-  "rainbow":{a:"agrumes",i:"equilibre"}, "orange-bud":{a:"agrumes",i:"doux"}, "plutonium":{a:"frais",i:"equilibre"},
+  "rainbow":{a:"agrumes",i:"equilibre"},
   "fanta-hazy":{a:"agrumes",i:"doux"}, "green-skunk":{a:"sucre"},
   "venom":{a:"terreux",i:"intense"}, "transylvania-kush":{a:"sucre",i:"intense"},
 };
