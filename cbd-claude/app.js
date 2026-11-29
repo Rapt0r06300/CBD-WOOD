@@ -65,7 +65,6 @@ const FLEURS = [
   { slug:"cosmic-cbg", nom:"Cosmic CBG", tier:"classique", desc:"Intense, mais Light 🪐", c:["#a9c4e8","#2e3a6b"], p:[10,28,45,80], g25:160 , emo:"🪐"},
   { slug:"green-skunk", nom:"Green Skunk", tier:"classique", desc:"Bubble Gum & gourmande 🍬 · naturelle 🌱 · depuis 2020 🏅", c:["#d4e8b8","#3e5a2a"], p:[9,25,40,70], g25:140 , emo:"🍬"},  /* 29/11 : NOUVELLE fiche (Green Skunk · Collection Naturelle | Indoor | Signature historique WOOD). Prix 1 g = 9 €/g (fiche). 3 g / 5 g / 10 g / 25 g = la grille 9 €/g de la carte d'Ana (celle de la CBN Cream : 25 · 40 · 70 · 140) — Florent le 29/11 : « si tu as les infos mets les ». 3 emojis : saveur Bubble Gum 🍬 · naturelle 🌱 · référence historique depuis 2020 🏅 (pas Premium) */
   { slug:"charlotte", nom:"Charlotte", tier:"classique", desc:"CBD élite premium 🍓", c:["#f0d9c4","#8a5a3a"], p:[10,28,45,80], g25:160 , emo:"🍓"},
-  { slug:"rainbow", nom:"Rainbow", tier:"classique", desc:"🌈", c:["#f3d9a0","#5a8a6b"], p:[8,22,35,60], g25:120 , emo:"🌈"},
   { slug:"small-bud", nom:"La Small Bud du moment", tier:"classique", desc:"Arômes du moment 🔄 · naturelle 🌱 · qualité-prix 💰", c:["#d9e0b0","#4a5a2a"], p:[7,20,30,50], g25:100 , emo:"✨"},  /* 29/11 : NOUVELLE fiche (La Small Bud du moment · Collection CBD | Indoor | Sélection évolutive). Prix 1 g = 7 €/g (fiche). 3 g / 5 g / 10 g / 25 g = la grille 7 €/g de la carte d'Ana (celle des anciennes Orange Bud et Plutonium : 20 · 30 · 50 · 100) — Florent le 29/11 : 7 €/g, « si tu as les infos mets les ». Florent le 29/11 : c'est « l'arrivage du moment », n'importe quelle fleur de la boutique ; on ne fait plus de fiches Orange Bud ni Plutonium (retirées, leurs anciens liens mènent ici). 3 emojis : arômes qui changent selon l'arrivage 🔄 · naturelle 🌱 · rapport qualité-prix 💰 (pas Premium) */
   { slug:"fanta-hazy", nom:"Fanta Hazy", tier:"classique", desc:"Acidulée · sucrée 🥤", c:["#f3d49a","#c98a3a"], p:[6,16,25,40], g25:80 , emo:"🥤"},
 
@@ -563,7 +562,7 @@ function resineSVG(c,id){const g=`r${id}`,v=`w${id}`;return `<svg class="cloche-
 /* 13/11 : AUCUNE photo produit affichee. Ana : « les photos ca va pas » ;
    Florent : « on sait meme pas si c'est les bonnes ». Les fichiers sont
    conserves — pour en reafficher une, il suffit de retirer son slug d'ici. */
-const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","fanta-hazy","super-dry","golden-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
+const NOIMG=new Set(["velvet-kush","cosmic-cbg","fanta-hazy","super-dry","golden-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
 /* 25/11/2026 — LES 3 OFFRES N'ONT PAS DE PHOTO (leurs sérigraphies ont été
    retirées le 13/11, commit 8a19fd1), mais elles n'étaient pas dans NOIMG :
    le tiroir, le pochon, la recherche et les coups de cœur demandaient
@@ -1676,6 +1675,7 @@ function renderProduct(){
   const root=document.getElementById("product"); if(!root)return;
   const ALIAS={"orange-bud":"small-bud","plutonium":"small-bud"};  /* 29/11 : fiches retirées (Florent) -> la Small Bud du moment */
   let slug=new URLSearchParams(location.search).get("f")||"nimbus-3000"; if(ALIAS[slug]) slug=ALIAS[slug];
+  if(slug==="rainbow"){location.replace("fleurs.html");return;}  /* 29/11 : fiche Rainbow supprimée (Florent) -> catalogue des fleurs */
   const f=byId(slug)||FLEURS[0], t=TIER[f.tier];
   seoFiche(f);
   if(f.kind==='simple'){renderSimpleProduct(f);return;}
@@ -2613,7 +2613,6 @@ const PROFILE={
   "nimbus-3000":{a:"terreux",i:"intense"}, "ivory":{a:"kush",i:"intense"}, "velvet-kush":{a:"terreux",i:"intense"},
   "pastraweed":{a:"kush",i:"intense"}, "euphoria":{a:"exotic",i:"intense"}, "purple":{a:"epice",i:"equilibre"},
   "bloody-mary":{a:"terreux",i:"equilibre"}, "cosmic-cbg":{a:"frais",i:"doux"}, "charlotte":{a:"sucre",i:"equilibre"},
-  "rainbow":{a:"agrumes",i:"equilibre"},
   "fanta-hazy":{a:"agrumes",i:"doux"}, "green-skunk":{a:"sucre"},
   "venom":{a:"terreux",i:"intense"}, "transylvania-kush":{a:"sucre",i:"intense"},
 };
