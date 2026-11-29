@@ -3,7 +3,7 @@
    Données fleurs RÉELLES (prix proprio). Profils = goût, jamais d'effet.
    =========================================================== */
 
-const IMGV = "?v=21"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary */
+const IMGV = "?v=22"; /* cache-buster images (bump si régénération) — v6 le 25/11 : charlotte.webp remplacé (visuel IA de démo → vrai pochon) ; v7 le 26/11 : charlotte + venom au pochon à paillettes ; v8 le 26/11 : nimbus-3000 (vrai pochon à paillettes) ; v9 le 26/11 : transylvania-kush ; v10 le 26/11 : purple ; v11 le 26/11 : euphoria ; v12 le 26/11 : pastraweed ; v13 le 26/11 : ivory ; v14 le 26/11 : cbn-cream ; v15 le 26/11 : stoned ; v16 le 26/11 : ketama ; v17 le 26/11 : snow + ketama re-détourée ; v18 le 27/11 : uranus ; v19 le 27/11 : trim ; v20 le 27/11 : cherry-pie ; v21 le 27/11 : bloody-mary ; v22 le 29/11 : katmandou */
 
 /* L'API est-elle branchée ? Si api.js n'a pas chargé, on ne plante pas :
    le site garde son comportement hors-ligne. */
@@ -82,7 +82,7 @@ const FLEURS = [
      A, B et C concordent sur 9 resines sur 10. Rien n'est devine ici :
      chaque 10 g et chaque 25 g est LU sur la carte A, puis CONFIRME par au
      moins une ardoise. La seule exception est signalee a sa ligne. */
-  { slug:"katmandou", nom:"Katmandou", tier:"classique", type:"resine", desc:"🟤", c:["#c4a98a","#5a4432"], p:[8,22,35,60], g25:120 },
+  { slug:"katmandou", nom:"Katmandou", tier:"classique", type:"resine", desc:"Authentique & savoureux 🌿 · sans boost 🍃 · référence WOOD 🏅", c:["#c4a98a","#5a4432"], p:[8,22,35,60], g25:120 },  /* 29/11 : sa fiche (pollen pressé · Malabar Soap · Collection Naturelle) ; prix 8 €/g = fiche, inchangé ; 3 emojis : saveur authentique 🌿 · sans boost 🍃 · référence WOOD depuis 6 ans 🏅 (pas Premium) */
   /* 14/11 — « CBN · » retiré : c'était la molécule répétée juste sous le nom
      du produit, qui la porte déjà. La texture reste : c'est un goût. */
   { slug:"cbn-cream", nom:"CBN Cream", tier:"classique", type:"resine", desc:"Épicée & authentique 🌶️ · naturelle 🌿 · old school 📼", c:["#e3d4b4","#6b5a3a"], p:[9,25,40,70], g25:140 },  /* 26/11 : sa fiche (résine n° 01) ; 3 emojis : saveur 🌶️ · gamme naturelle 🌿 · old school 📼 (pas Premium) */
@@ -563,7 +563,7 @@ function resineSVG(c,id){const g=`r${id}`,v=`w${id}`;return `<svg class="cloche-
 /* 13/11 : AUCUNE photo produit affichee. Ana : « les photos ca va pas » ;
    Florent : « on sait meme pas si c'est les bonnes ». Les fichiers sont
    conserves — pour en reafficher une, il suffit de retirer son slug d'ici. */
-const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","orange-bud","plutonium","fanta-hazy","katmandou","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
+const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","orange-bud","plutonium","fanta-hazy","super-dry","golden-high","jelly-high","frost","la-mousse","fleur-mystere","promo-gta-15g","promo-10g","promo-20g"]);
 /* 25/11/2026 — LES 3 OFFRES N'ONT PAS DE PHOTO (leurs sérigraphies ont été
    retirées le 13/11, commit 8a19fd1), mais elles n'étaient pas dans NOIMG :
    le tiroir, le pochon, la recherche et les coups de cœur demandaient
@@ -587,7 +587,7 @@ const NOIMG=new Set(["velvet-kush","cosmic-cbg","rainbow","orange-bud","plutoniu
    ⚠️ Sortir de NOIMG est la condition écrite de retour du mot « sous
    cloche » (13 endroits, plus bas). Un pochon N'EST PAS une cloche : la
    condition n'est PAS remplie, rien n'a été remis. C'est à Florent. */
-const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim","cherry-pie","bloody-mary"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
+const VISUELS=new Set(["charlotte","venom","nimbus-3000","transylvania-kush","purple","euphoria","pastraweed","ivory","cbn-cream","stoned","ketama","snow","uranus","trim","cherry-pie","bloody-mary","katmandou"]);  /* 26/11 : + nimbus-3000 (n° 03), transylvania-kush (n° 04) */
 const visu=s=>VISUELS.has(s)?" visuel":"";
 function soonHTML(){return '<div class="img-soon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h3l2-2h8l2 2h3v12H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Image bientôt disponible</span></div>';}
 function carteArt(f){
@@ -859,7 +859,8 @@ const MOLEC={
   "fleur-mystere":{mol:"CBD",cls:"",ar:"Surprise"},
   "stoned":{mol:"CBD +",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Intense · prononcé · authentique",premium:"Boostée · Triple filtration · Best-seller WOOD"},  /* 26/11 : sa fiche */
   "uranus":{ar:"Végétal · résineux",premium:"Boostée · Fleur enrobée de pollen"},  /* 27/11 : sa fiche */
-  "ketama":{ar:"Intense · prononcé · traditionnel",premium:"Boostée · Signature WOOD"},  /* 26/11 : sa fiche ; aucune molécule */
+  "ketama":{ar:"Intense · prononcé · traditionnel",premium:"Boostée · Signature WOOD"},
+  "katmandou":{ar:"Authentique · savoureux",premium:"Pollen pressé · Sans boost · Référence WOOD depuis 6 ans"},  /* 29/11 : sa fiche ; aucune molécule (CBD, sans boost) */  /* 26/11 : sa fiche ; aucune molécule */
   "snow":{ar:"Fraise · banane · tropical",premium:"Boostée · Extraction à froid"},  /* 26/11 : sa fiche */
   "golden-high":{mol:"CBD + CBE",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Pollen · Exotic"},
   "jelly-high":{mol:"CBD + CBE",cls:"mol-boost",lvl:4,ia:"Ultra fort",ar:"Caramel"},
@@ -987,6 +988,7 @@ const DESC={
      champ Variété) · 🔥 boostée · 🟤 ; dans le texte 🙌 (retours clients) et ✨ (reflets dorés). « Précaution : ne
      pas chauffer » : la sienne, gardée telle quelle. « Prix : 15 €/g » doit suivre p[0] si le prix change. */
   "ketama":"KETAMA — LE K, LE KING 👑🔥🟤\nCollection Boostée | Signature WOOD\nInitialement proposée en édition limitée, la Ketama a finalement trouvé sa place dans le catalogue permanent de WOOD à la suite des retours de nos clients 🙌\nCette résine se distingue par son aspect extérieur brun aux nuances brillantes, contrastant avec un cœur clair aux magnifiques reflets dorés ✨ Sa texture particulièrement malléable, souple et non collante révèle une structure finement granuleuse.\nDotée d’un parfum intense et prononcé, la Ketama possède une identité aromatique qui rappelle les résines traditionnelles.\nCaractéristiques :\nNom : Ketama\nGamme : Boostée\nType : résine boostée\nTexture : malléable, souple et non collante\nAspect extérieur : brun et brillant\nAspect intérieur : clair et doré\nProfil aromatique : intense et prononcé\nParticularité : ancienne édition limitée devenue permanente\nPrécaution : ne pas chauffer\nPrix : 15 €/g\nWOOD — See differently. Le CBD autrement.",
+  "katmandou":"KATMANDOU 🏔️🌿🏅\nCollection Naturelle | Pollen CBD\nValeur sûre, saveur sûre ! Six ans que le Katmandou fait partie du catalogue WOOD, et ce n’est pas près de s’arrêter. 🏅\nIssu de la génétique Malabar Soap, ce pollen de CBD naturel possède une identité aromatique authentique et une texture généreuse, caractéristiques des pollens traditionnels. 🌿\nPetit prix, maxi qualité : le Katmandou incarne parfaitement la philosophie de WOOD, celle de rendre le CBD de qualité accessible à tous. 💰\nLes années passent, les tendances évoluent, mais certains classiques restent indétrônables. Notre pollen pressé Katmandou en fait partie !\nCaractéristiques :\nNom : Katmandou\nGénétique : Malabar Soap\nGamme : Naturelle\nType : pollen de CBD pressé\nComposition : CBD, sans boost\nTexture : généreuse\nProfil aromatique : authentique et savoureux\nParticularité : référence historique WOOD depuis 6 ans\nPrix : 8 €/g\nWOOD — Si c’est WOOD, c’est GOOD.",  /* 29/11 : sa fiche, mot pour mot (+ emojis). */
   /* 26/11/2026 — SNOW : sa fiche MOT POUR MOT (envoyée par Florent, son 😏 compris) + emojis : titre ❄️ (Snow,
      extraction à froid, le même que son champ Variété) · ⚡ ultra puissant · 🍓 fraise ; dans le texte 🍓🍌
      (fraise, banane). Ses deux lignes « Prix initial : 20 €/g / Prix actuel : 15 €/g »
