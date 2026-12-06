@@ -324,7 +324,7 @@ function renderPromoProduct(f){
       : (f.variete?`En ce moment, c'est de la <b>${f.variete}</b>`:"La variété choisie par l'équipe"));
 
   root.innerHTML=`
-    <a class="breadcrumb" href="index.html#promos">← Les offres du moment</a>
+    <a class="breadcrumb" href="promos.html">← Les offres du moment</a>
 
     <header class="offre-bandeau pm-${cle}">
       <span class="sticker st-top ob-badge">${f.badge||"Offre"}</span>
@@ -390,7 +390,7 @@ function renderSimpleProduct(f){
           <p class="gc-res" id="gcRes" hidden></p>
         </div>`:"";
   root.innerHTML=`
-    <a class="breadcrumb" href="fleurs.html?cat=${f.cat}">← ${CATLBL[f.cat]||'Boutique'}</a>
+    <a class="breadcrumb" href="${f.cat==='promos'?'promos.html':'fleurs.html?cat='+f.cat}">← ${CATLBL[f.cat]||'Boutique'}</a>
     <div class="product">
       <div class="product-media"><div class="halo" style="background:radial-gradient(circle,${(f.c||['#cbf096'])[0]}55,transparent 70%)"></div>${media}</div>
       <div class="product-info">
@@ -1156,7 +1156,7 @@ function headerHTML(){return `<div class="container header-in">
   <a class="logo" href="index.html" aria-label="WOOD · CBD à Nice"><img class="logo-img" src="assets/icons/wood-logo-blanc.png?v=1" alt="WOOD" width="150" height="30"></a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="fleurs.html">Fleurs</a><a href="fleurs.html?type=resine">Résines</a>
-    <a href="fleurs.html?tier=boostes">Boostés</a><a href="index.html#boutiques">Boutiques</a><a href="index.html#histoire">L'histoire</a>
+    <a href="fleurs.html?tier=boostes">Boostés</a><a href="promos.html">Promos</a><a href="index.html#boutiques">Boutiques</a><a href="index.html#histoire">L'histoire</a>
   </nav>
   <div class="header-cta">
     <button class="icon-btn search" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
@@ -1178,15 +1178,15 @@ function footerHTML(){return `<div class="container">
     <div><div class="big-logo"><img class="logo-img logo-img-lg" src="assets/icons/wood-logo-blanc.png?v=1" alt="WOOD" height="40"></div>
       <p class="muted" style="margin:.6rem 0 1rem;max-width:30ch">La Maison du chanvre, à Nice. Si c'est WOOD, c'est GOOD.</p>
       ${apiActif()?`<div class="socials"><a href="https://instagram.com/wood.cbdshop" target="_blank" rel="noopener">◎ Instagram</a><a href="https://facebook.com/Woodcbdshopnice" target="_blank" rel="noopener">ƒ Facebook</a></div>`:""}</div>
-    <div><h4>Boutique</h4><ul><li><a href="fleurs.html">Fleurs</a></li><li><a href="fleurs.html?type=resine">Résines</a></li><li><a href="fleurs.html?tier=boostes">Boostés</a></li></ul></div>
+    <div><h4>Boutique</h4><ul><li><a href="fleurs.html">Fleurs</a></li><li><a href="fleurs.html?type=resine">Résines</a></li><li><a href="fleurs.html?tier=boostes">Boostés</a></li><li><a href="promos.html">Promos</a></li></ul></div>
     <div><h4>Infos</h4><ul><li><a href="barla.html">Boutique Barla</a></li><li><a href="borriglione.html">Boutique Borriglione</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="index.html#histoire">L'histoire</a></li></ul></div>
     <div><h4>Légal</h4><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div>
   </div>
   <div class="footer-pay"><span class="muted">Paiement en boutique</span></div>
   <div class="legal"><span>© 2026 WOOD CBD — JM BULLY · SIRET 888 112 836 00018 · THC &lt; 0,3 % · Vente interdite aux mineurs (18+) · Le CBD n'est pas un médicament · Ne pas fumer · N'abuse pas.</span><span class="tag tag-maquette">Commande en ligne bientôt · réservation par téléphone</span></div></div>`;}
-function botnavHTML(active){const I={home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',fleurs:'<path d="M12 2s5 4 5 10a5 5 0 0 1-10 0c0-6 5-10 5-10Z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',cart:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/>',shop:'<path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>'};
+function botnavHTML(active){const I={home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',fleurs:'<path d="M12 2s5 4 5 10a5 5 0 0 1-10 0c0-6 5-10 5-10Z"/>',promos:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>',cart:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/>',shop:'<path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>'};
   const a=(k,href,lbl,cls="")=>`<a href="${href}" class="${cls}${active===k?' active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${I[k]}</svg>${lbl}</a>`;
-  return a('home','index.html','Accueil')+a('fleurs','fleurs.html','Fleurs')+a('search','fleurs.html','Explorer')+`<a href="panier.html" data-cart-open class="bn-cart${active==='cart'?' active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${I.cart}</svg><span class="cart-count" id="cartCountM">0</span>Pochon</a>`+a('shop','index.html#boutiques','Boutiques');}
+  return a('home','index.html','Accueil')+a('fleurs','fleurs.html','Fleurs')+a('promos','promos.html','Promos')/* 06/12 : « Explorer » -> « Promos » (Florent), badge % */+`<a href="panier.html" data-cart-open class="bn-cart${active==='cart'?' active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${I.cart}</svg><span class="cart-count" id="cartCountM">0</span>Pochon</a>`+a('shop','index.html#boutiques','Boutiques');}
 function advisorHTML(){return `<span class="ava">🌿</span><span class="txt">Besoin d'aide pour choisir ?<small>Ana te répond — sans pression.</small></span>`;}
 
 function injectChrome(page){
@@ -1497,6 +1497,7 @@ function renderFleurs(){
   const catP=params.get("cat");
   /* « promos » est une categorie du catalogue : sans ca, fleurs.html?cat=promos
      tombait sur la grille des fleurs et ne rendait rien. */
+  if(catP==="promos"){location.replace("promos.html");return;}  /* 06/12 : la page Promos remplace cette vue */
   if(catP&&["promos"].indexOf(catP)>=0){
     if(bar)bar.hidden=true;
     const h1=document.querySelector("h1");
@@ -2785,7 +2786,14 @@ document.addEventListener("DOMContentLoaded",()=>{
   const phero=document.getElementById("promoHero");
   if(phero){phero.innerHTML=promoHeroHTML(PROMOS[0]);}
   const pstrip=document.getElementById("promoStrip");
-  if(pstrip){pstrip.innerHTML=PROMOS.slice(1).map(p=>promoMiniHTML(p)).join("");}
+  /* Page Promos (06/12) : la Fleur Mystère en grand, les formules au grammage,
+     puis les petits prix AVEC LEUR PHOTO (Trim, Cherry Pie) en cartes d'achat.
+     Le Trim n'est donc pas répété dans le bandeau sur cette page. */
+  const surPromos=page==="promos";
+  if(pstrip){pstrip.innerHTML=PROMOS.slice(1).filter(p=>!(surPromos&&p.key==="trim")).map(p=>promoMiniHTML(p)).join("");
+    if(surPromos)pstrip.classList.add("ps-3");}
+  const pgrid=document.getElementById("promoGrid");
+  if(pgrid){pgrid.innerHTML=BOUTIQUE.filter(b=>b.cat==="promos"&&!b.promo).map((f,i)=>simpleCardHTML(f,i)).join("");observeReveal();}
   // Flèches de défilement du rail catalogue
   document.querySelectorAll(".rail-wrap").forEach(rw=>{
     const rl=rw.querySelector(".rail"); if(!rl)return;
@@ -3113,6 +3121,7 @@ function openMobileMenu(){
         <a href="fleurs.html"><span>🌿 Fleurs CBD</span><span class="arr">→</span></a>
         <a href="fleurs.html?tier=boostes"><span>⚡ Boostés</span><span class="arr">→</span></a>
         <a href="fleurs.html?type=resine"><span>🟤 Résines</span><span class="arr">→</span></a>
+        <a href="promos.html"><span>🏷️ Promos</span><span class="arr">→</span></a>
         <a href="index.html#boutiques"><span>📍 Nos boutiques</span><span class="arr">→</span></a>
         <a href="index.html#histoire"><span>✳ L'histoire WOOD</span><span class="arr">→</span></a>
       </nav>
