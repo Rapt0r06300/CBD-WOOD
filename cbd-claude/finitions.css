@@ -1,0 +1,80 @@
+/* ==========================================================================
+   WOOD — FINITIONS (06/12/2026). Chargée APRÈS noir.css sur toutes les pages.
+   Florent : « y'a pleins de défauts visuels », « on peut faire plus chic sans
+   toucher à tout, et plus pro ». Audit écran par écran (iPhone 13 + 1366 px) :
+   chaque règle ci-dessous corrige un défaut VU sur une capture, rien d'autre.
+   ========================================================================== */
+
+/* 1. Pages boutiques : « .acc-item b{display:block} » visait le titre de la
+   ligne (« Tramway »), mais attrapait aussi le gras DANS la phrase :
+   « desservi par les lignes / T2 / et / T3 / , dont le terminus est … ». */
+.acc-item p b,.acc-item p strong{display:inline;font-size:inherit;margin:0}
+
+/* 2. Contact : les 3 boutons d'une boutique se coupaient en deux lignes
+   (« 04 22 16 / 35 70 », « 📍 / Itinéraire », « ℹ La / boutique »). */
+.shop .acts{flex-wrap:wrap}
+.shop .acts .chip{white-space:nowrap}
+
+/* 3. Promos : un prix ne se coupe jamais (« 25 g 140 / € »). */
+.nw{white-space:nowrap}
+
+/* 4. Pastilles de gamme : la même pastille crème sur TOUTES les cartes
+   (avant : crème sur les photos, vert sur les cartes sans photo). */
+.card .card-badges .badge{background:#FBF6EC!important;color:#1D4631!important;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+
+/* 5. Accueil : la vignette « Boostés » avait une étiquette « BOOSTÉS » étirée
+   sur toute la largeur, au-dessus du titre « Boostés » (retirée de la page). */
+
+/* 6. Cartes produit : le prix était écrit 3 fois (sélecteur, ligne, bouton).
+   Sur les cartes, le sélecteur et le bouton suffisent ; la fiche garde la ligne
+   détaillée (€/g, remise). */
+.card .cp-total{display:none}
+.card .card-add{margin-top:.55rem}
+
+/* 7. Barres fixes du bas (téléphone) : fond PLEIN, plus de texte qui
+   transparaît derrière la navigation ou la barre « Ajouter au pochon ». */
+@media(max-width:900px){
+  .botnav{background:#0b0f0b;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .p-sticky{background:#0e130d;box-shadow:0 -8px 24px rgba(0,0,0,.35);bottom:calc(58px + env(safe-area-inset-bottom))}
+  .ps-info{min-width:0}
+  .ps-info b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ps-info span{white-space:nowrap;font-size:1rem}
+}
+
+/* 8. Bulle « Besoin d'aide ? » : elle couvrait le texte, les boutons et le
+   pied de page. Elle s'efface quand on descend et revient quand on remonte
+   (app.js) ; plus petite sur téléphone ; réduite à un rond sur ordinateur
+   dès qu'on a quitté le haut de la page. */
+.advisor{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s,padding .25s}
+.advisor.adv-hide{transform:translateY(140%);opacity:0;pointer-events:none}
+.advisor.adv-mini{padding:.45rem;gap:0;border-radius:50%}
+.advisor.adv-mini .txt{display:none}
+@media(max-width:900px){
+  .advisor .ava{width:40px;height:40px;font-size:1.1rem}
+  .advisor{padding:.3rem}
+}
+
+/* 9. Accueil (téléphone) : le macaron « Nice · depuis 2020 » chevauchait la
+   note Google et était coupé par le bandeau vert ; « Si c'est WOOD » était
+   coupé par l'en-tête. La ligne de preuve se lit d'un trait. */
+@media(max-width:720px){
+  .corner-sticker.bl{display:none}
+  .corner-sticker.tr{top:14px}
+  .hero-proof{display:block;line-height:1.6}
+  .hero-proof .stars{margin-right:.35rem}
+}
+
+/* 10. Pied de page (téléphone) : 3 listes l'une sous l'autre = un pied de page
+   plus long que l'écran. Deux colonnes serrées, comme une vraie maison. */
+@media(max-width:560px){
+  .footer-top{grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem}
+  .footer-top>div:first-child{grid-column:1/-1}
+  .footer-top>div:last-child{grid-column:1/-1}
+  .footer-top>div:last-child ul{grid-template-columns:1fr 1fr;column-gap:1.2rem}
+  .footer h4{margin-bottom:.4rem}
+  .footer ul{gap:0}
+  .footer ul a{font-size:.88rem}
+  .footer-pay{margin-top:1.6rem}
+  .footer .legal{margin-top:1.2rem;font-size:.74rem;line-height:1.55}
+  .footer .tag-maquette{font-size:.62rem}
+}

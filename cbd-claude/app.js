@@ -778,7 +778,7 @@ function updatePick(pick){
      différent du prix payé. Seul le sélecteur de la fiche écrit la barre.
      Garde : wood-api/tools/test-site-barre-prix.py (vrai navigateur). */
   if(!pick.closest("#relRail")){
-    const sp=document.getElementById("pStickyPrice"); if(sp)sp.textContent=`${s.q} × ${s.g} g · ${s.tg} g · ${euro(s.tp)}`;
+    const sp=document.getElementById("pStickyPrice"); if(sp)sp.textContent=(s.q>1?`${s.q} × ${s.g} g (${s.tg} g)`:`${s.g} g`)+` · ${euro(s.tp)}`; /* 06/12 : affichait « 1 × 3 g · 3 g · 30 € » */
     const sa=document.getElementById("pStickyAdd"); if(sa)sa.disabled=false;
   }
   return s;
@@ -1120,6 +1120,7 @@ const PROMOS=[
    déjà chargée par le pied de page : zero octet de plus), assombrie pour
    rester une matiere et non un sujet. Le seul accent est le sticker du prix.
    Dosage vise : 80% calme premium, 15% matiere brute, 5% accent street.    */
+const nwList=t=>String(t||'').split(' · ').map(x=>`<span class="nw">${x}</span>`).join(' · ');  /* 06/12 : « 25 g 140 / € » */
 function promoArt(p){
   return `<span class="pm-over">
       ${p.badge?`<span class="sticker st-top pm-badge">${p.badge}</span>`:""}
@@ -1133,7 +1134,7 @@ function promoHeroHTML(p){
       <h3 class="ph-name">${p.name}</h3>
       <p class="ph-desc">${p.desc}</p>
       <div class="ph-price">${p.price}</div>
-      <div class="ph-sub">${p.sub}</div>
+      <div class="ph-sub">${nwList(p.sub)}</div>
       <a class="btn btn-primary ph-cta" href="${p.lien||'fleurs.html'}">Voir l'offre <span class="arr">→</span></a>
     </div>
     <div class="ph-art" aria-hidden="true"><div class="ph-halo" style="background:radial-gradient(circle,${p.c[0]}66,transparent 70%)"></div><span class="ph-visuel">
@@ -1145,7 +1146,7 @@ function promoMiniHTML(p){
   return `<a class="promo-mini pm-${p.key}" href="${p.lien||'fleurs.html'}">
     <span class="pm-art">${promoArt(p)}</span>
     <span class="pm-body"><b>${p.name}</b><span class="pm-sub">${p.desc}</span>
-      <span class="pm-gram">${p.sub}</span>
+      <span class="pm-gram">${nwList(p.sub)}</span>
       <span class="pm-go">Voir l'offre <span class="arr">→</span></span></span>
   </a>`;}
 
@@ -1176,7 +1177,7 @@ function footerHTML(){return `<div class="container">
   <div class="footer-top">
     <div><div class="big-logo"><img class="logo-img logo-img-lg" src="assets/icons/wood-logo-blanc.png?v=1" alt="WOOD" height="40"></div>
       <p class="muted" style="margin:.6rem 0 1rem;max-width:30ch">La Maison du chanvre, à Nice. Si c'est WOOD, c'est GOOD.</p>
-      <div class="socials"><a href="https://instagram.com/wood.cbdshop" target="_blank" rel="noopener">◎ Instagram</a><a href="https://facebook.com/Woodcbdshopnice" target="_blank" rel="noopener">ƒ Facebook</a></div></div>
+      ${apiActif()?`<div class="socials"><a href="https://instagram.com/wood.cbdshop" target="_blank" rel="noopener">◎ Instagram</a><a href="https://facebook.com/Woodcbdshopnice" target="_blank" rel="noopener">ƒ Facebook</a></div>`:""}</div>
     <div><h4>Boutique</h4><ul><li><a href="fleurs.html">Fleurs</a></li><li><a href="fleurs.html?type=resine">Résines</a></li><li><a href="fleurs.html?tier=boostes">Boostés</a></li></ul></div>
     <div><h4>Infos</h4><ul><li><a href="barla.html">Boutique Barla</a></li><li><a href="borriglione.html">Boutique Borriglione</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="index.html#histoire">L'histoire</a></li></ul></div>
     <div><h4>Légal</h4><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div>
@@ -1196,6 +1197,20 @@ function injectChrome(page){
   const f=document.querySelector('[data-chrome="footer"]'); if(f){f.className="footer";f.innerHTML=footerHTML();}
   const b=document.querySelector('[data-chrome="botnav"]'); if(b){b.className="botnav";b.setAttribute("aria-label","Navigation mobile");b.innerHTML=botnavHTML(page);}
   const a=document.querySelector('[data-chrome="advisor"]'); if(a){a.className="advisor";a.id="advisor";a.innerHTML=advisorHTML();}
+  /* 06/12 (Florent : « pleins de défauts visuels ») : la bulle couvrait le texte,
+     les boutons et le pied de page. Elle s'efface quand on descend, revient dès
+     qu'on remonte ; sur téléphone elle n'apparaît pas sur le haut de page (elle
+     masquait le texte d'accueil) ; sur ordinateur elle se réduit à un rond. */
+  if(a&&!window.__advScroll){window.__advScroll=1;let ly=scrollY,tk=0;
+    const advUpd=()=>{tk=0;const y=scrollY,mob=innerWidth<=900,H=document.documentElement.scrollHeight;
+      const down=y>ly+4,up=y<ly-4;
+      if(down)a.classList.add("adv-hide");
+      else if(up)a.classList.remove("adv-hide");
+      if(mob&&y<innerHeight*.6)a.classList.add("adv-hide");
+      if(y+innerHeight>H-220)a.classList.add("adv-hide");
+      a.classList.toggle("adv-mini",!mob&&y>380);
+      if(down||up)ly=y;};
+    addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(advUpd);}},{passive:true});advUpd();}
   brancherNewsletter();
 }
 
@@ -1551,6 +1566,12 @@ function renderFleurs(){
     const sec=h1.closest("section")||document;
     const eb=sec.querySelector(".eyebrow"), sub=sec.querySelector("p");
     const resine=gtype==="resine";
+    /* 06/12 : « Les dix résines » s'affichait au-dessus de 11 résines (Superdry,
+       Golden High… ajoutées depuis). Le nombre est compté, plus écrit en dur. */
+    const NB=["zéro","une","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt"];
+    const nbMot=n=>NB[n]||String(n);
+    const nRes=FLEURS.filter(f=>f.slug!=="fleur-mystere"&&f.type==="resine").length;
+    const nFl=FLEURS.filter(f=>f.slug!=="fleur-mystere"&&f.type!=="resine").length;
     let oeil, titre, italique, texte;
     if(resine){
       /* ⚠️ Premiere version : « Les resines, PRESSEES A LA MAIN » et « hash
@@ -1558,7 +1579,7 @@ function renderFleurs(){
          decrit pas un procede de fabrication qu'Ana n'a pas decrit. Seul
          reste ce qui est verifiable : le nombre, et que ce sont ses prix. */
       oeil="Catalogue · résines"; titre="Les "; italique="résines.";
-      texte="Les dix résines de la carte — prix réels de la boutique. 🏪 À retirer dans nos deux boutiques à Nice.";
+      texte=`Les ${nbMot(nRes)} résines de la carte — prix réels de la boutique. 🏪 À retirer dans nos deux boutiques à Nice.`;
     } else if(tier==="boostes"){
       oeil="Catalogue · gamme Boostés"; titre="Les "; italique="Boostés.";
       /* 14/11 — « des fleurs enrichies en molécules (CBD+, CBD+CBE) » retiré :
@@ -1570,7 +1591,7 @@ function renderFleurs(){
       texte="Les fleurs de tous les jours, sans partir sur du fort. 🏪 À retirer dans nos deux boutiques à Nice.";
     } else if(gtype==="all"){
       oeil="Catalogue · tout"; titre="Fleurs & "; italique="résines.";
-      texte="Toute la carte de la boutique : treize fleurs et dix résines. 🏪 À retirer dans nos deux boutiques à Nice.";
+      texte=`Toute la carte de la boutique : ${nbMot(nFl)} fleurs et ${nbMot(nRes)} résines. 🏪 À retirer dans nos deux boutiques à Nice.`;
     } else {
       oeil="Catalogue · fleurs"; titre="Les fleurs, "; italique="de la boutique.";
       /* 14/11 — « molécules, » retiré du sous-titre : la page n'en affiche
@@ -1695,7 +1716,7 @@ function renderProduct(){
       <div class="product-info">
         <span class="badge ${t.cls}">${t.label}</span>
         <h1>${f.nom}</h1>
-        <p class="p-desc">${f.desc} · ${f.type==='resine'?'Résine CBD':'Fleur CBD'} · <span class="muted">profil de goût</span></p>
+        <p class="p-desc">${f.desc} · ${f.type==='resine'?'Résine CBD':'Fleur CBD'}</p>
         ${pMolHTML(f.slug)}
         ${buyBlock(f)}
         <div class="p-reassure"><span>🏪 Retrait dans nos 2 boutiques à Nice</span><span>📞 Conseil par téléphone</span><span>🔞 Réservé aux +18 ans</span></div>${pMentions(f)}
