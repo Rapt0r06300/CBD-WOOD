@@ -103,3 +103,20 @@
    était plus court (bouton de la Cherry Pie 65 px de haut, celui du Trim 44).
    Taille fixe, calé en bas de la carte : les boutons s'alignent. */
 .card .simple-see{flex:0 0 auto;margin-top:auto}
+
+/* 13. Bouton « Promos » de la barre du bas (06/12, Florent : « un joli bouton !
+   Chic, classe et thème WOOD ») : macaron crème (#FBF6EC, la crème du pochon)
+   posé au-dessus de la barre, « % » en Fraunces italique vert forêt (#1D4631,
+   l'encre du champ Variété), liseré lime fin. Actif : anneau lime + halo. */
+@media(max-width:900px){
+  .botnav a.bn-promo{position:relative;color:#e9e0c8}
+  .botnav a.bn-promo.active{color:var(--lime)}
+  .bn-seal{position:relative;display:grid;place-items:center;width:48px;height:48px;margin-top:-32px;margin-bottom:6px;border-radius:50%;
+    background:radial-gradient(120% 120% at 30% 22%,#fffdf6 0%,#FBF6EC 45%,#e9dcbc 100%);
+    box-shadow:0 0 0 4px #0b0f0b,0 0 0 5px rgba(215,255,143,.35),0 10px 22px rgba(0,0,0,.55),inset 0 -3px 6px rgba(120,95,40,.18),inset 0 2px 2px rgba(255,255,255,.9);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  .bn-seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(29,70,49,.38)}
+  .bn-pct{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.42rem;line-height:1;color:#1D4631;transform:translateY(1px)}
+  .botnav a.bn-promo:active .bn-seal{transform:scale(.94)}
+  .botnav a.bn-promo.active .bn-seal{box-shadow:0 0 0 4px #0b0f0b,0 0 0 6px var(--lime),0 0 22px rgba(215,255,143,.35),0 10px 22px rgba(0,0,0,.55),inset 0 -3px 6px rgba(120,95,40,.18),inset 0 2px 2px rgba(255,255,255,.9)}
+}
